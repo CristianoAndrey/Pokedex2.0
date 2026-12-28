@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link rel="icon" href="favicon/favicon-16x16.png">
+    <link rel="stylesheet" href="css/style.css">
+    
+    <script defer src="js/script.js"></script>
+    <title>Pokedex</title>
+</head>
+<body>
+    <main>
+        <img src="#" alt="pokemon" class="pokemon_image">
+        <h1 class="pokemon_data">
+            <span class="pokemon_numero"></span>-
+            <span class="pokemon_name"></span>
+        </h1>
+        
+        <form class="form">
+            <input type="search" class="input_search" placeholder="Nome ou Número" required/>
+
+        </form>
+
+        <button class="button save-button" type="button">Salvar Pokémon</button>
+
+        <div class="buttons">
+            <button class="button btn-prev">Prev &lt;</button>
+            <button class="button btn-next">Next &gt;</button>
+        </div>
+
+        <img src="image/pokedex.png" alt="pokedex" class="pokedex">
+    </main>
+
+    <section class="saved-section" aria-labelledby="saved-title">
+        <h2 id="saved-title">Pokémon salvos da semana</h2>
+        <p class="saved-guide">Um Pokémon por dia, de segunda a sábado. A lista reinicia no domingo. Os dados ficam neste navegador.</p>
+        <p class="saved-feedback" aria-live="polite"></p>
+        <div class="saved-list"></div>
+    </section>
+
+    <section class="battle-section" aria-labelledby="battle-title">
+        <h2 id="battle-title">Batalhe com outra pessoa</h2>
+        <p class="battle-intro">Monte seu time com os Pokémon salvos nesta semana. Compartilhe o código da sala com outra pessoa para começar.</p>
+        <p class="battle-status" aria-live="polite">Carregando batalha online…</p>
+
+        <div class="battle-setup">
+            <label class="player-name-label" for="player-name">Seu nome</label>
+            <input id="player-name" class="battle-input" type="text" maxlength="20" placeholder="Treinador" autocomplete="nickname">
+
+            <h3>Escolha seu time (1 a 6 Pokémon)</h3>
+            <div class="battle-team-picker"></div>
+
+            <div class="battle-actions">
+                <button class="battle-button create-room" type="button">Criar sala</button>
+                <label class="room-code-label" for="room-code">Código da sala</label>
+                <input id="room-code" class="battle-input room-code-input" type="text" maxlength="8" placeholder="Ex.: 7K2M9P4R" autocomplete="off" autocapitalize="characters">
+                <button class="battle-button join-room" type="button">Entrar na sala</button>
+            </div>
+        </div>
+
+        <div class="battle-room" hidden>
+            <div class="room-heading">
+                <p>Sala: <strong class="room-code-display"></strong></p>
+                <button class="battle-button copy-room-code" type="button">Copiar código</button>
+                <button class="battle-button leave-room" type="button">Sair da sala</button>
+            </div>
+            <div class="battle-scoreboard"></div>
+            <p class="battle-turn" aria-live="polite"></p>
+            <button class="battle-button attack-button" type="button" disabled>Atacar</button>
+            <ol class="battle-log" aria-label="Histórico da batalha"></ol>
+        </div>
+    </section>
+
+    <script type="module" src="js/battle.js"></script>
+</body>
+</html>

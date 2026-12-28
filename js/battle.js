@@ -36,6 +36,14 @@ let currentRole;
 let stopRoomListener;
 let isWorking = false;
 
+const explainFirebaseError = (error, action) => {
+    const code = error?.code || '';
+    if (code.includes('PERMISSION_DENIED') || error?.message?.includes('Permission denied')) {
+        return `O Firebase negou ${action}. No Console, publique database.rules.json em Realtime Database → Regras e confirme que Authentication → Sign-in method → Anonymous está habilitado.`;
+    }
+    return error?.message || `Não foi possível ${action}.`;
+};
+
 const mondayWeekKey = () => {
     const date = new Date();
     date.setHours(0, 0, 0, 0);
@@ -190,7 +198,7 @@ const showRoom = (code, role) => {
         }
         renderRoom(snapshot.val());
     }, (error) => {
-        statusMessage.textContent = `Falha ao acompanhar a sala: ${error.message}`;
+        statusMessage.textContent = explainFirebaseError(error, 'acompanhar a sala');
         statusMessage.classList.add('battle-error');
     });
 };
@@ -219,7 +227,7 @@ const createRoom = async () => {
         statusMessage.textContent = 'Sala criada. Envie o código para seu adversário!';
         showRoom(code, 'host');
     } catch (error) {
-        statusMessage.textContent = error.message || 'Não foi possível criar a sala.';
+        statusMessage.textContent = explainFirebaseError(error, 'criar a sala');
         statusMessage.classList.add('battle-error');
     } finally {
         setBusy(false);
@@ -253,7 +261,10 @@ const joinRoom = async () => {
         statusMessage.textContent = 'Você entrou na batalha!';
         showRoom(code, 'guest');
     } catch (error) {
-        statusMessage.textContent = 'Não foi possível entrar. Confira o código, se a sala está aguardando alguém e tente novamente.';
+        statusMessage.textContent = error?.code?.includes('PERMISSION_DENIED')
+            || error?.message?.includes('Permission denied')
+            ? explainFirebaseError(error, 'entrar na sala')
+            : `${explainFirebaseError(error, 'entrar na sala')} Confira se o código está correto e se a sala ainda aguarda um jogador.`;
         statusMessage.classList.add('battle-error');
     } finally {
         setBusy(false);
